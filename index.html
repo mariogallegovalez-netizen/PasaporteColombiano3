@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pasaportes Colombia — Cancillería</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --amarillo: #FCD116;
+      --azul: #003087;
+      --rojo: #CE1126;
+      --crema: #F9F5EE;
+      --carbono: #111111;
+      --gris: #5A5A5A;
+      --borde: #E0D8CC;
+      --accent: #8B6914;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--crema);
+      color: var(--carbono);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--azul);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 4rem;
+      height: 64px;
+      box-shadow: 0 2px 12px rgba(0,0,20,.25);
+    }
+    .nav-escudo {
+      display: flex; align-items: center; gap: .75rem;
+      color: white; font-family: 'Playfair Display', serif;
+      font-size: .85rem; line-height: 1.2; letter-spacing: .03em;
+    }
+    .escudo-mini {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--amarillo);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,.8); text-decoration: none;
+      font-size: .82rem; letter-spacing: .06em; text-transform: uppercase;
+      font-weight: 600; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--amarillo); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      background: var(--azul);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,.018) 40px, rgba(255,255,255,.018) 41px),
+        repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,255,255,.018) 40px, rgba(255,255,255,.018) 41px);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 7rem 4rem 5rem 6rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--amarillo); color: var(--azul);
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+      padding: .35rem .9rem; margin-bottom: 2rem;
+      font-weight: 500;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.8rem);
+      color: white; line-height: 1.08;
+      font-weight: 900;
+    }
+    .hero h1 span { color: var(--amarillo); }
+    .hero-sub {
+      margin-top: 1.5rem;
+      color: rgba(255,255,255,.65);
+      font-size: 1.05rem; line-height: 1.7;
+      max-width: 460px;
+      font-weight: 300;
+    }
+    .hero-ctas {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--amarillo); color: var(--azul);
+      padding: .85rem 2rem; font-weight: 700;
+      text-decoration: none; font-size: .9rem;
+      letter-spacing: .04em; transition: transform .15s, box-shadow .15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(252,209,22,.3); }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,.4); color: white;
+      padding: .85rem 2rem; font-weight: 600;
+      text-decoration: none; font-size: .9rem;
+      letter-spacing: .04em; transition: border-color .2s, background .2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: white; background: rgba(255,255,255,.08); }
+
+    .hero-visual {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      padding: 4rem 4rem 4rem 2rem;
+    }
+    .passport-card {
+      width: 300px; height: 420px;
+      background: linear-gradient(145deg, #003087 0%, #001f5c 60%, #000e33 100%);
+      border-radius: 8px;
+      box-shadow: 0 40px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08);
+      padding: 2rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+      transform: rotate(-3deg);
+    }
+    .passport-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 20%, rgba(252,209,22,.12) 0%, transparent 60%);
+    }
+    .pp-escudo {
+      font-size: 3rem; text-align: center; position: relative; z-index: 1;
+    }
+    .pp-text {
+      text-align: center; position: relative; z-index: 1;
+    }
+    .pp-text p:first-child {
+      color: var(--amarillo); font-family: 'DM Mono', monospace;
+      font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; margin-bottom: .4rem;
+    }
+    .pp-text p:last-child {
+      color: white; font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+    }
+    .pp-lines {
+      display: flex; flex-direction: column; gap: .3rem;
+      position: relative; z-index: 1;
+    }
+    .pp-line {
+      height: 2px;
+      background: rgba(255,255,255,.15);
+      border-radius: 1px;
+    }
+    .pp-line:nth-child(2) { width: 70%; }
+    .pp-chip {
+      width: 48px; height: 36px;
+      background: linear-gradient(135deg, #c9a227 0%, #f5d060 50%, #c9a227 100%);
+      border-radius: 4px;
+      position: relative; z-index: 1;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,.4);
+    }
+
+    /* ── FRANJA TRICOLOR ── */
+    .tricolor {
+      height: 6px;
+      background: linear-gradient(90deg, var(--amarillo) 33.33%, var(--azul) 33.33% 66.66%, var(--rojo) 66.66%);
+    }
+
+    /* ── SECCIÓN: ÍNDICE ── */
+    .indice {
+      background: white;
+      padding: 4rem 6rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      border-bottom: 1px solid var(--borde);
+    }
+    .indice-item {
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-right: 1px solid var(--borde);
+      cursor: pointer;
+      transition: background .2s;
+      text-decoration: none; color: inherit;
+      display: block;
+    }
+    .indice-item:last-child { border-right: none; }
+    .indice-item:hover { background: var(--crema); }
+    .indice-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 900;
+      color: var(--rojo); line-height: 1;
+    }
+    .indice-label {
+      margin-top: .5rem; font-size: .82rem;
+      text-transform: uppercase; letter-spacing: .1em;
+      color: var(--gris); font-weight: 600;
+    }
+
+    /* ── SECTIONS LAYOUT ── */
+    .section-wrapper {
+      max-width: 1200px; margin: 0 auto;
+      padding: 5rem 4rem;
+    }
+
+    .section-label {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .section-num {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem; letter-spacing: .15em;
+      color: var(--gris); text-transform: uppercase;
+    }
+    .section-line { flex: 1; height: 1px; background: var(--borde); }
+
+    h2.section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700; line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    /* ── SECCIÓN 1: QUÉ ES ── */
+    #que-es {
+      background: var(--crema);
+      border-top: 1px solid var(--borde);
+    }
+    .dos-col {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: start;
+    }
+    .lead-text {
+      font-size: 1.2rem; line-height: 1.8;
+      color: var(--carbono); font-weight: 300;
+      margin-bottom: 2rem;
+    }
+    .body-text {
+      font-size: 1rem; line-height: 1.9;
+      color: var(--gris);
+    }
+    .highlight-box {
+      background: var(--azul); color: white;
+      padding: 2rem; margin-top: 2rem;
+    }
+    .highlight-box p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; line-height: 1.6; font-style: italic;
+    }
+    .highlight-box cite {
+      display: block; margin-top: .8rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--amarillo);
+    }
+
+    .tipos-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    }
+    .tipo-card {
+      border: 1px solid var(--borde);
+      padding: 1.5rem;
+      position: relative; overflow: hidden;
+      transition: box-shadow .2s;
+    }
+    .tipo-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+    .tipo-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 4px; height: 100%;
+    }
+    .tipo-card.ord::before { background: var(--azul); }
+    .tipo-card.dip::before { background: var(--rojo); }
+    .tipo-card.ofi::before { background: var(--accent); }
+    .tipo-card.eme::before { background: #2d8a4e; }
+    .tipo-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; margin-bottom: .5rem;
+    }
+    .tipo-card p { font-size: .9rem; color: var(--gris); line-height: 1.6; }
+    .tipo-badge {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: .62rem; letter-spacing: .1em;
+      text-transform: uppercase; padding: .2rem .6rem;
+      margin-bottom: .75rem;
+    }
+    .ord .tipo-badge { background: rgba(0,48,135,.1); color: var(--azul); }
+    .dip .tipo-badge { background: rgba(206,17,38,.1); color: var(--rojo); }
+    .ofi .tipo-badge { background: rgba(139,105,20,.1); color: var(--accent); }
+    .eme .tipo-badge { background: rgba(45,138,78,.1); color: #2d8a4e; }
+
+    /* ── SECCIÓN 2: REQUISITOS ── */
+    #requisitos {
+      background: white;
+      border-top: 1px solid var(--borde);
+    }
+    .req-tabs {
+      display: flex; gap: 0; margin-bottom: 3rem;
+      border-bottom: 2px solid var(--borde);
+    }
+    .req-tab {
+      padding: .85rem 2rem; font-weight: 600;
+      font-size: .85rem; letter-spacing: .04em; text-transform: uppercase;
+      cursor: pointer; border-bottom: 2px solid transparent;
+      margin-bottom: -2px; transition: all .2s;
+      color: var(--gris);
+    }
+    .req-tab.active {
+      color: var(--azul); border-bottom-color: var(--azul);
+    }
+    .req-panels > div { display: none; }
+    .req-panels > div.active { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+
+    .req-list { list-style: none; }
+    .req-list li {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1rem 0; border-bottom: 1px solid var(--borde);
+      font-size: .95rem; line-height: 1.5;
+    }
+    .req-list li:last-child { border-bottom: none; }
+    .req-icon {
+      width: 28px; height: 28px; flex-shrink: 0;
+      background: var(--azul); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: .7rem; margin-top: .1rem;
+    }
+    .req-info-box {
+      background: #FEF9EC;
+      border-left: 4px solid var(--amarillo);
+      padding: 1.5rem;
+    }
+    .req-info-box h4 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: .75rem; font-size: 1.05rem;
+    }
+    .req-info-box ul {
+      list-style: none; font-size: .9rem; color: var(--gris);
+      line-height: 1.8;
+    }
+    .req-info-box ul li::before {
+      content: '—  '; color: var(--accent);
+    }
+
+    /* ── SECCIÓN 3: PROCESO ── */
+    #proceso {
+      background: var(--azul);
+      border-top: 1px solid transparent;
+    }
+    #proceso .section-label .section-num { color: rgba(255,255,255,.5); }
+    #proceso .section-line { background: rgba(255,255,255,.2); }
+    #proceso h2.section-title { color: white; }
+    .proceso-steps {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 0; position: relative;
+    }
+    .proceso-steps::before {
+      content: '';
+      position: absolute; top: 36px; left: 36px; right: 36px;
+      height: 2px; background: rgba(255,255,255,.2);
+      z-index: 0;
+    }
+    .paso {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 0 1rem;
+      position: relative; z-index: 1;
+    }
+    .paso-num {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--amarillo); color: var(--azul);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 6px rgba(252,209,22,.2);
+      margin-bottom: 1.5rem;
+    }
+    .paso h4 {
+      color: white; font-family: 'Source Sans 3', sans-serif;
+      font-size: .88rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .06em;
+      margin-bottom: .5rem;
+    }
+    .paso p {
+      color: rgba(255,255,255,.6); font-size: .82rem; line-height: 1.6;
+    }
+
+    .costos-wrapper {
+      margin-top: 5rem;
+      background: rgba(0,0,0,.2); padding: 3rem;
+    }
+    .costos-wrapper h3 {
+      font-family: 'Playfair Display', serif; color: var(--amarillo);
+      font-size: 1.6rem; margin-bottom: 2rem;
+    }
+    .costos-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: rgba(255,255,255,.1);
+    }
+    .costo-item {
+      background: rgba(0,48,135,.6); padding: 2rem;
+      text-align: center;
+    }
+    .costo-label {
+      color: rgba(255,255,255,.6); font-size: .78rem;
+      text-transform: uppercase; letter-spacing: .1em; margin-bottom: .75rem;
+    }
+    .costo-valor {
+      font-family: 'Playfair Display', serif;
+      color: var(--amarillo); font-size: 2rem; font-weight: 700;
+    }
+    .costo-desc {
+      color: rgba(255,255,255,.5); font-size: .78rem; margin-top: .4rem;
+    }
+
+    /* ── SECCIÓN 4: VIGENCIA ── */
+    #vigencia {
+      background: var(--crema);
+      border-top: 1px solid var(--borde);
+    }
+    .vigencia-table-wrap { overflow-x: auto; }
+    table {
+      width: 100%; border-collapse: collapse;
+      font-size: .9rem;
+    }
+    thead tr {
+      background: var(--carbono); color: white;
+    }
+    thead th {
+      padding: 1rem 1.5rem; text-align: left;
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+      font-weight: 500;
+    }
+    tbody tr { border-bottom: 1px solid var(--borde); }
+    tbody tr:hover { background: rgba(0,48,135,.04); }
+    tbody td { padding: 1rem 1.5rem; color: var(--gris); }
+    tbody td:first-child { color: var(--carbono); font-weight: 600; }
+    .badge {
+      display: inline-block; padding: .25rem .7rem;
+      font-size: .72rem; font-weight: 700; letter-spacing: .06em;
+      border-radius: 2px;
+    }
+    .badge-green { background: rgba(45,138,78,.12); color: #2d8a4e; }
+    .badge-blue { background: rgba(0,48,135,.12); color: var(--azul); }
+    .badge-red { background: rgba(206,17,38,.12); color: var(--rojo); }
+
+    .alert-box {
+      background: rgba(206,17,38,.06); border-left: 4px solid var(--rojo);
+      padding: 1.5rem; margin-top: 2.5rem;
+    }
+    .alert-box p { font-size: .95rem; color: var(--gris); line-height: 1.7; }
+    .alert-box strong { color: var(--rojo); }
+
+    /* ── SECCIÓN 5: PREGUNTAS ── */
+    #preguntas {
+      background: white;
+      border-top: 1px solid var(--borde);
+    }
+    .faq-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+      background: var(--borde);
+    }
+    .faq-item {
+      background: white; padding: 2rem;
+      cursor: pointer; transition: background .2s;
+    }
+    .faq-item:hover { background: var(--crema); }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 1rem;
+    }
+    .faq-q h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700; line-height: 1.3;
+    }
+    .faq-toggle {
+      width: 24px; height: 24px; flex-shrink: 0;
+      border: 1.5px solid var(--borde); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem; color: var(--azul); font-weight: 700;
+      transition: background .2s, color .2s;
+    }
+    .faq-item.open .faq-toggle { background: var(--azul); color: white; border-color: var(--azul); }
+    .faq-a {
+      display: none; margin-top: 1rem;
+      font-size: .92rem; line-height: 1.75; color: var(--gris);
+      border-top: 1px solid var(--borde); padding-top: 1rem;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── SECCIÓN 6: POLÍTICA ── */
+    #politica {
+      background: #F0EDE7;
+      border-top: 1px solid var(--borde);
+    }
+    .politica-grid {
+      display: grid; grid-template-columns: 280px 1fr; gap: 5rem;
+    }
+    .politica-nav { position: sticky; top: 80px; align-self: start; }
+    .politica-nav ul { list-style: none; }
+    .politica-nav ul li a {
+      display: block; padding: .75rem 0;
+      border-bottom: 1px solid var(--borde);
+      text-decoration: none; color: var(--gris);
+      font-size: .88rem; font-weight: 600;
+      transition: color .2s, padding-left .2s;
+      letter-spacing: .02em;
+    }
+    .politica-nav ul li a:hover { color: var(--azul); padding-left: .5rem; }
+    .politica-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; margin: 2.5rem 0 1rem;
+      color: var(--carbono);
+    }
+    .politica-content h3:first-child { margin-top: 0; }
+    .politica-content p {
+      font-size: .95rem; line-height: 1.85; color: var(--gris);
+      margin-bottom: 1rem;
+    }
+    .politica-content ul {
+      margin: 1rem 0 1.5rem 1.5rem;
+      font-size: .92rem; color: var(--gris); line-height: 1.85;
+    }
+    .politica-content ul li { margin-bottom: .4rem; }
+    .date-stamp {
+      display: inline-block; margin-top: 2.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--accent); padding: .4rem .8rem;
+      border: 1px solid rgba(139,105,20,.3);
+    }
+
+    /* ── CONTACTO ── */
+    #contacto {
+      background: var(--carbono);
+      border-top: 1px solid #222;
+    }
+    #contacto .section-num { color: rgba(255,255,255,.3); }
+    #contacto .section-line { background: rgba(255,255,255,.1); }
+    #contacto h2.section-title { color: white; }
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    }
+    .contact-card {
+      border: 1px solid rgba(255,255,255,.1); padding: 2rem;
+      transition: border-color .2s;
+    }
+    .contact-card:hover { border-color: var(--amarillo); }
+    .contact-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+    .contact-card h4 {
+      color: white; font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; margin-bottom: .75rem;
+    }
+    .contact-card p {
+      color: rgba(255,255,255,.5); font-size: .88rem; line-height: 1.7;
+    }
+    .contact-card a { color: var(--amarillo); text-decoration: none; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a0a0a;
+      padding: 3rem 6rem;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-brand p {
+      color: rgba(255,255,255,.4); font-size: .85rem;
+      line-height: 1.7; margin-top: 1rem; max-width: 260px;
+    }
+    .footer-col h5 {
+      color: rgba(255,255,255,.7); font-size: .75rem;
+      letter-spacing: .14em; text-transform: uppercase;
+      margin-bottom: 1.25rem; font-weight: 700;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: .6rem; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,.4); text-decoration: none;
+      font-size: .83rem; transition: color .2s;
+    }
+    .footer-col ul li a:hover { color: rgba(255,255,255,.9); }
+    .footer-bottom {
+      padding-top: 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-legal {
+      font-size: .78rem; color: rgba(255,255,255,.3); line-height: 1.6;
+      max-width: 800px;
+    }
+    .footer-legal strong { color: rgba(255,255,255,.5); }
+    .footer-right {
+      display: flex; gap: 1.5rem;
+    }
+    .footer-right a {
+      color: rgba(255,255,255,.3); text-decoration: none;
+      font-size: .75rem; letter-spacing: .08em; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .footer-right a:hover { color: white; }
+
+    /* ── BACK TO TOP ── */
+    .back-top {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 50;
+      width: 44px; height: 44px; background: var(--azul);
+      color: white; text-decoration: none; display: none;
+      align-items: center; justify-content: center;
+      font-size: 1.1rem; box-shadow: 0 4px 14px rgba(0,0,0,.3);
+      transition: background .2s;
+    }
+    .back-top:hover { background: var(--rojo); }
+    .back-top.visible { display: flex; }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-content { padding: 4rem 2rem; }
+      .hero-visual { display: none; }
+      .indice { grid-template-columns: 1fr 1fr; padding: 2rem; }
+      .section-wrapper { padding: 3rem 2rem; }
+      .dos-col, .tipos-grid, .proceso-steps, .costos-grid,
+      .faq-grid, .politica-grid, .contact-grid, .footer-top { grid-template-columns: 1fr; }
+      .proceso-steps::before { display: none; }
+      footer { padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-escudo">
+    <div class="escudo-mini">🦅</div>
+    <div>
+      <div style="font-size:.65rem;opacity:.7;letter-spacing:.1em;text-transform:uppercase">República de Colombia</div>
+      <div>Cancillería · Pasaportes</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#que-es">Información</a></li>
+    <li><a href="#requisitos">Requisitos</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#vigencia">Vigencia</a></li>
+    <li><a href="#preguntas">FAQ</a></li>
+    <li><a href="#politica">Privacidad</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">Cancillería · Ministerio de Relaciones Exteriores</span>
+    <h1>Pasaporte<br/><span>Colombiano</span></h1>
+    <p class="hero-sub">Tu documento de identidad en el mundo. Conoce todo sobre los tipos de pasaporte, requisitos, tiempos y proceso de expedición en Colombia y en el exterior.</p>
+    <div class="hero-ctas">
+      <a href="#proceso" class="btn-primary">Ver Proceso</a>
+      <a href="#requisitos" class="btn-outline">Requisitos</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="passport-card">
+      <div class="pp-escudo">🦅</div>
+      <div class="pp-text">
+        <p>República de Colombia</p>
+        <p>Pasaporte</p>
+      </div>
+      <div class="pp-chip"></div>
+      <div class="pp-lines">
+        <div class="pp-line"></div>
+        <div class="pp-line"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="tricolor"></div>
+
+<!-- ÍNDICE RÁPIDO -->
+<div class="indice">
+  <a href="#que-es" class="indice-item">
+    <div class="indice-num">01</div>
+    <div class="indice-label">Qué es el Pasaporte</div>
+  </a>
+  <a href="#requisitos" class="indice-item">
+    <div class="indice-num">02</div>
+    <div class="indice-label">Requisitos y Documentos</div>
+  </a>
+  <a href="#proceso" class="indice-item">
+    <div class="indice-num">03</div>
+    <div class="indice-label">Proceso y Costos</div>
+  </a>
+  <a href="#vigencia" class="indice-item">
+    <div class="indice-num">04</div>
+    <div class="indice-label">Vigencia y Renovación</div>
+  </a>
+</div>
+
+<!-- 01 QUÉ ES -->
+<section id="que-es">
+  <div class="section-wrapper">
+    <div class="section-label">
+      <span class="section-num">01 — Información General</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="dos-col">
+      <div>
+        <h2 class="section-title">¿Qué es el<br/>Pasaporte Colombiano?</h2>
+        <p class="lead-text">El pasaporte es el documento de identidad y viaje expedido por el Estado colombiano que acredita la nacionalidad e identidad de su titular ante las autoridades de otros países.</p>
+        <p class="body-text">Es emitido por la Cancillería colombiana a través de sus oficinas consulares en el país y en el exterior. El pasaporte colombiano vigente es electrónico (biométrico), de 32 o 52 páginas, e incorpora un chip con los datos del titular.</p>
+        <div class="highlight-box">
+          <p>"Ningún colombiano puede ser obligado a salir del territorio nacional; sin embargo, para viajar al exterior se requiere pasaporte vigente."</p>
+          <cite>— Constitución Política de Colombia, Art. 24</cite>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:1.5rem;">Tipos de Pasaporte</h3>
+        <div class="tipos-grid">
+          <div class="tipo-card ord">
+            <div class="tipo-badge">Ordinario</div>
+            <h3>Pasaporte Ordinario</h3>
+            <p>Para todos los ciudadanos colombianos. Es el más común y permite viajes turísticos, laborales y de estudios.</p>
+          </div>
+          <div class="tipo-card dip">
+            <div class="tipo-badge">Diplomático</div>
+            <h3>Pasaporte Diplomático</h3>
+            <p>Expedido a funcionarios diplomáticos y sus familias en ejercicio de funciones en el exterior.</p>
+          </div>
+          <div class="tipo-card ofi">
+            <div class="tipo-badge">Oficial</div>
+            <h3>Pasaporte Oficial</h3>
+            <p>Para servidores públicos en misión oficial al exterior autorizada por el Gobierno Nacional.</p>
+          </div>
+          <div class="tipo-card eme">
+            <div class="tipo-badge">Emergencia</div>
+            <h3>Pasaporte de Emergencia</h3>
+            <p>Expedido en casos excepcionales a colombianos en el exterior que requieran regresar al país urgentemente.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="tricolor"></div>
+
+<!-- 02 REQUISITOS -->
+<section id="requisitos">
+  <div class="section-wrapper">
+    <div class="section-label">
+      <span class="section-num">02 — Requisitos y Documentos</span>
+      <div class="section-line"></div>
+    </div>
+    <h2 class="section-title">¿Qué necesito<br/>para solicitarlo?</h2>
+    <div class="req-tabs">
+      <div class="req-tab active" onclick="changeTab('adultos')">Adultos (+18)</div>
+      <div class="req-tab" onclick="changeTab('menores')">Menores de Edad</div>
+      <div class="req-tab" onclick="changeTab('exterior')">En el Exterior</div>
+    </div>
+    <div class="req-panels">
+      <div id="panel-adultos" class="active">
+        <div>
+          <ul class="req-list">
+            <li>
+              <div class="req-icon">1</div>
+              <div><strong>Cédula de Ciudadanía original</strong><br/><span style="color:var(--gris);font-size:.88rem;">Vigente y en buen estado. Si está vencida, presentar junto con la copia de la resolución.</span></div>
+            </li>
+            <li>
+              <div class="req-icon">2</div>
+              <div><strong>Pasaporte anterior (si aplica)</strong><br/><span style="color:var(--gris);font-size:.88rem;">Presentar el pasaporte vencido o próximo a vencer para cancelación.</span></div>
+            </li>
+            <li>
+              <div class="req-icon">3</div>
+              <div><strong>Pago de derechos de expedición</strong><br/><span style="color:var(--gris);font-size:.88rem;">Comprobante de pago en banco autorizado o plataforma en línea del Ministerio.</span></div>
+            </li>
+            <li>
+              <div class="req-icon">4</div>
+              <div><strong>Foto de fondo blanco</strong><br/><span style="color:var(--gris);font-size:.88rem;">3x4 cm, reciente, fondo blanco, sin lentes ni accesorios (tomada en el punto de servicio).</span></div>
+            </li>
+            <li>
+              <div class="req-icon">5</div>
+              <div><strong>Huella dactilar</strong><br/><span style="color:var(--gris);font-size:.88rem;">Captura biométrica presencial en el punto de atención de la Cancillería.</span></div>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="req-info-box">
+            <h4>📌 Notas importantes</h4>
+            <ul>
+              <li>Los documentos deben presentarse en original.</li>
+              <li>No se requiere fotocopia de la cédula.</li>
+              <li>La cita previa es obligatoria en todos los puntos de atención.</li>
+              <li>El proceso de toma biométrica es presencial e intransferible.</li>
+              <li>Para pasaporte de 52 páginas aplica tarifa diferencial.</li>
+              <li>Libreta militar: exigida a hombres entre 18 y 50 años.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-menores" style="display:none">
+        <div>
+          <ul class="req-list">
+            <li><div class="req-icon">1</div><div><strong>Registro Civil de Nacimiento</strong><br/><span style="color:var(--gris);font-size:.88rem;">Original vigente. Si tiene correcciones, debe estar actualizado.</span></div></li>
+            <li><div class="req-icon">2</div><div><strong>Tarjeta de Identidad (mayores de 7 años)</strong><br/><span style="color:var(--gris);font-size:.88rem;">Original vigente y en buen estado.</span></div></li>
+            <li><div class="req-icon">3</div><div><strong>Cédula de los padres o tutores</strong><br/><span style="color:var(--gris);font-size:.88rem;">Original de ambos padres o del tutor legal.</span></div></li>
+            <li><div class="req-icon">4</div><div><strong>Autorización del otro padre (si solo asiste uno)</strong><br/><span style="color:var(--gris);font-size:.88rem;">Carta de autorización con huella o poder notarial.</span></div></li>
+            <li><div class="req-icon">5</div><div><strong>Permiso de salida (viaje al exterior)</strong><br/><span style="color:var(--gris);font-size:.88rem;">Autorización notarial para viajar sin ambos padres.</span></div></li>
+          </ul>
+        </div>
+        <div>
+          <div class="req-info-box">
+            <h4>👶 Menores de 7 años</h4>
+            <ul>
+              <li>Solo se exige Registro Civil de Nacimiento.</li>
+              <li>Deben asistir acompañados de ambos padres o tutor.</li>
+              <li>La foto y biometría se toman en el punto de atención.</li>
+              <li>Vigencia del pasaporte: 5 años (igual que adultos).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-exterior" style="display:none">
+        <div>
+          <ul class="req-list">
+            <li><div class="req-icon">1</div><div><strong>Cédula de Ciudadanía o documento equivalente</strong><br/><span style="color:var(--gris);font-size:.88rem;">Original. En consulados se acepta copia notariada en algunos casos.</span></div></li>
+            <li><div class="req-icon">2</div><div><strong>Pasaporte anterior (si existe)</strong><br/><span style="color:var(--gris);font-size:.88rem;">Para ciudadanos que renuevan. Si es el primer pasaporte, se omite este requisito.</span></div></li>
+            <li><div class="req-icon">3</div><div><strong>Pago consular</strong><br/><span style="color:var(--gris);font-size:.88rem;">Se paga directamente en el consulado. El valor varía según el país de residencia.</span></div></li>
+            <li><div class="req-icon">4</div><div><strong>Cita previa en el consulado</strong><br/><span style="color:var(--gris);font-size:.88rem;">Obligatoria. Agendamiento en línea a través del sitio web del consulado correspondiente.</span></div></li>
+          </ul>
+        </div>
+        <div>
+          <div class="req-info-box">
+            <h4>🌎 Trámite en Consulados</h4>
+            <ul>
+              <li>Los tiempos de entrega varían por consulado (15-60 días).</li>
+              <li>Algunos consulados ofrecen servicio de entrega a domicilio.</li>
+              <li>En casos de emergencia, contactar directamente al consulado.</li>
+              <li>El pasaporte se expide desde Bogotá y se envía al consulado.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PROCESO -->
+<section id="proceso">
+  <div class="section-wrapper">
+    <div class="section-label">
+      <span class="section-num">03 — Proceso de Expedición</span>
+      <div class="section-line"></div>
+    </div>
+    <h2 class="section-title" style="color:white;">¿Cómo obtener<br/>tu pasaporte?</h2>
+    <p style="color:rgba(255,255,255,.6);margin-bottom:3rem;font-size:1rem;max-width:600px;">Sigue estos pasos para tramitar tu pasaporte colombiano de manera ágil y sin contratiempos.</p>
+    <div class="proceso-steps">
+      <div class="paso">
+        <div class="paso-num">1</div>
+        <h4>Agenda tu cita</h4>
+        <p>Ingresa al portal web del Ministerio de Relaciones Exteriores y agenda tu cita en el punto de atención más cercano.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">2</div>
+        <h4>Realiza el pago</h4>
+        <p>Paga los derechos de expedición en los bancos autorizados o en línea. Guarda el comprobante de pago.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">3</div>
+        <h4>Asiste a tu cita</h4>
+        <p>Preséntate con todos los documentos requeridos. Se tomará fotografía y datos biométricos en el punto.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">4</div>
+        <h4>Fabricación</h4>
+        <p>El pasaporte es producido de forma centralizada en la imprenta de la Cancillería con estrictos estándares de seguridad.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">5</div>
+        <h4>Recoge o envío</h4>
+        <p>Recoge tu pasaporte en el punto de cita o solicita envío a domicilio (disponible en algunas ciudades).</p>
+      </div>
+    </div>
+
+    <div class="costos-wrapper">
+      <h3>Tarifas Vigentes 2026</h3>
+      <div class="costos-grid">
+        <div class="costo-item">
+          <div class="costo-label">Pasaporte Ordinario 32 pág.</div>
+          <div class="costo-valor">$257.000</div>
+          <div class="costo-desc">COP — vigencia 5 años</div>
+        </div>
+        <div class="costo-item">
+          <div class="costo-label">Pasaporte Ordinario 52 pág.</div>
+          <div class="costo-valor">$352.000</div>
+          <div class="costo-desc">COP — vigencia 5 años</div>
+        </div>
+        <div class="costo-item">
+          <div class="costo-label">Pasaporte Menor de Edad</div>
+          <div class="costo-valor">$257.000</div>
+          <div class="costo-desc">COP — vigencia 5 años</div>
+        </div>
+      </div>
+      <p style="color:rgba(255,255,255,.35);font-size:.78rem;margin-top:1.25rem;">* Las tarifas pueden actualizarse anualmente. Verificar el valor vigente en el momento del trámite. Los valores indicados son de carácter referencial.</p>
+    </div>
+  </div>
+</section>
+<div class="tricolor"></div>
+
+<!-- 04 VIGENCIA -->
+<section id="vigencia">
+  <div class="section-wrapper">
+    <div class="section-label">
+      <span class="section-num">04 — Vigencia y Renovación</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="dos-col">
+      <div>
+        <h2 class="section-title">Vigencia y<br/>cuándo renovar</h2>
+        <p class="body-text" style="margin-bottom:1.5rem;">El pasaporte colombiano tiene una vigencia de <strong>5 años</strong> a partir de la fecha de expedición, independientemente de la edad del titular. Se recomienda iniciar el trámite de renovación con al menos <strong>6 meses de anticipación</strong> al vencimiento, ya que muchos países exigen que el pasaporte tenga una vigencia mínima de 6 meses al momento del viaje.</p>
+        <div class="alert-box">
+          <p><strong>⚠️ Importante:</strong> El pasaporte puede renovarse en cualquier momento, incluso si aún tiene vigencia. Algunos países no admiten pasaportes con menos de 3 o 6 meses de vigencia restante. Consulta los requisitos de entrada del país de destino antes de viajar.</p>
+        </div>
+      </div>
+      <div>
+        <div class="vigencia-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Caso</th>
+                <th>Estado del pasaporte</th>
+                <th>Acción recomendada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pasaporte con más de 12 meses</td>
+                <td><span class="badge badge-green">Válido</span></td>
+                <td>No se requiere acción inmediata</td>
+              </tr>
+              <tr>
+                <td>Pasaporte con 6-12 meses</td>
+                <td><span class="badge badge-blue">Precaución</span></td>
+                <td>Iniciar trámite de renovación</td>
+              </tr>
+              <tr>
+                <td>Pasaporte con menos de 6 meses</td>
+                <td><span class="badge badge-red">Urgente</span></td>
+                <td>Renovar de inmediato</td>
+              </tr>
+              <tr>
+                <td>Pasaporte vencido</td>
+                <td><span class="badge badge-red">Vencido</span></td>
+                <td>Tramitar nuevo pasaporte</td>
+              </tr>
+              <tr>
+                <td>Pasaporte extraviado o robado</td>
+                <td><span class="badge badge-red">Cancelado</span></td>
+                <td>Denunciar y tramitar nuevo</td>
+              </tr>
+              <tr>
+                <td>Pasaporte sin páginas</td>
+                <td><span class="badge badge-blue">Sin folios</span></td>
+                <td>Solicitar nuevo pasaporte</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 PREGUNTAS FRECUENTES -->
+<section id="preguntas">
+  <div class="section-wrapper">
+    <div class="section-label">
+      <span class="section-num">05 — Preguntas Frecuentes</span>
+      <div class="section-line"></div>
+    </div>
+    <h2 class="section-title" style="margin-bottom:2.5rem;">Preguntas<br/>Frecuentes</h2>
+    <div class="faq-grid">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h4>¿Cuánto tarda el proceso de expedición?</h4>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">El tiempo de expedición normal es de 8 a 15 días hábiles en el país. Para trámites realizados en consulados en el exterior, el tiempo puede variar entre 15 y 60 días hábiles dependiendo del consulado. En casos de urgencia debidamente justificada, puede solicitarse un trámite prioritario.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h4>¿Puedo viajar con un pasaporte a punto de vencer?</h4>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">Depende del país de destino. Muchos países exigen que el pasaporte tenga al menos 6 meses de vigencia al momento de la entrada. Si tu pasaporte vence pronto, consulta los requisitos del país al que viajas antes de salir. En caso de duda, es mejor renovarlo.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h4>¿Qué hago si pierdo mi pasaporte en el exterior?</h4>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">Debes acudir inmediatamente al consulado colombiano más cercano para reportar la pérdida y tramitar un salvoconducto de regreso o un pasaporte de emergencia. También debes interponer una denuncia ante las autoridades locales del país donde ocurrió la pérdida.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h4>¿Pueden tener pasaporte los colombianos con doble nacionalidad?</h4>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">Sí. Los colombianos que posean otra nacionalidad pueden tener pasaporte colombiano sin ningún inconveniente. Colombia reconoce la doble o múltiple nacionalidad. Se recomienda viajar con el pasaporte colombiano cuando se ingrese a Colombia.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h4>¿Es posible obtener el pasaporte sin cita previa?</h4>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">No. La cita previa es un requisito obligatorio para todos los trámites de pasaporte en Colombia. El agendamiento se realiza exclusivamente a través del portal web del Ministerio de Relaciones Exteriores. No se atienden casos sin cita, salvo excepciones de fuerza mayor.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h4>¿El pasaporte electrónico puede ser leído sin mi consentimiento?</h4>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">El chip RFID del pasaporte colombiano requiere acceso físico y visual al documento para ser leído. La información contenida está protegida mediante cifrado BAC (Basic Access Control), que impide la lectura remota sin autorización. Existen fundas bloqueadoras de RFID que añaden una capa adicional de protección.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 POLÍTICA DE PRIVACIDAD -->
+<section id="politica">
+  <div class="section-wrapper">
+    <div class="section-label">
+      <span class="section-num">06 — Políticas y Privacidad</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="politica-grid">
+      <nav class="politica-nav">
+        <ul>
+          <li><a href="#p1">Tratamiento de datos</a></li>
+          <li><a href="#p2">Finalidad de la información</a></li>
+          <li><a href="#p3">Derechos del titular</a></li>
+          <li><a href="#p4">Seguridad de la información</a></li>
+          <li><a href="#p5">Transferencia internacional</a></li>
+          <li><a href="#p6">Conservación de datos</a></li>
+          <li><a href="#p7">Contacto y quejas</a></li>
+        </ul>
+      </nav>
+      <div class="politica-content">
+        <h3 id="p1">1. Tratamiento de Datos Personales</h3>
+        <p>El Ministerio de Relaciones Exteriores de Colombia, en su calidad de responsable del tratamiento de datos personales, recolecta, almacena, usa y procesa la información proporcionada por los ciudadanos en el proceso de expedición de pasaportes, de conformidad con la Ley 1581 de 2012 y sus decretos reglamentarios.</p>
+        <p>Al presentar la solicitud de pasaporte, el titular autoriza expresamente el tratamiento de sus datos personales, incluyendo datos biométricos (fotografía, huellas dactilares), para los fines establecidos en la presente política.</p>
+
+        <h3 id="p2">2. Finalidad de la Información Recolectada</h3>
+        <p>Los datos personales recolectados durante el trámite de pasaporte serán utilizados exclusivamente para:</p>
+        <ul>
+          <li>Verificar la identidad del solicitante y su condición de nacional colombiano.</li>
+          <li>Producir y personalizar el documento de pasaporte.</li>
+          <li>Gestionar la base de datos de documentos de viaje colombianos.</li>
+          <li>Cumplir con obligaciones legales y convenios internacionales suscritos por Colombia.</li>
+          <li>Prevenir fraudes documentales y garantizar la seguridad del sistema de pasaportes.</li>
+          <li>Atender solicitudes de autoridades judiciales y administrativas competentes.</li>
+        </ul>
+
+        <h3 id="p3">3. Derechos del Titular de los Datos</h3>
+        <p>De acuerdo con la normatividad colombiana vigente, el titular de los datos personales tiene derecho a:</p>
+        <ul>
+          <li><strong>Conocer:</strong> acceder gratuitamente a sus datos personales.</li>
+          <li><strong>Actualizar:</strong> rectificar datos inexactos o incompletos.</li>
+          <li><strong>Suprimir:</strong> solicitar la eliminación de sus datos cuando proceda legalmente.</li>
+          <li><strong>Revocar:</strong> retirar la autorización otorgada para el tratamiento.</li>
+          <li><strong>Reclamar:</strong> presentar quejas ante la Superintendencia de Industria y Comercio.</li>
+          <li><strong>Acceder:</strong> solicitar informe sobre el uso dado a sus datos.</li>
+        </ul>
+
+        <h3 id="p4">4. Seguridad de la Información</h3>
+        <p>El Ministerio implementa medidas técnicas, humanas y administrativas de seguridad para proteger los datos personales contra pérdida, acceso no autorizado, divulgación, alteración o destrucción. Los datos biométricos son almacenados en servidores con cifrado de alto nivel y acceso restringido.</p>
+        <p>El chip del pasaporte electrónico utiliza el estándar ICAO Doc 9303 y tecnologías de seguridad como BAC (Basic Access Control), PA (Passive Authentication) y AA (Active Authentication), conforme a los más altos estándares internacionales.</p>
+
+        <h3 id="p5">5. Transferencia Internacional de Datos</h3>
+        <p>Los datos del pasaporte colombiano podrán ser compartidos con autoridades migratorias extranjeras en el marco de los tratados y convenios internacionales suscritos por Colombia para control de fronteras, prevención del terrorismo, tráfico de personas y otros delitos transnacionales.</p>
+        <p>Dicha transferencia se realizará únicamente con países que ofrezcan niveles adecuados de protección de datos personales o bajo las salvaguardias contractuales correspondientes.</p>
+
+        <h3 id="p6">6. Conservación de los Datos</h3>
+        <p>Los datos personales serán conservados por el tiempo necesario para cumplir con las finalidades para las que fueron recolectados y, en todo caso, durante el tiempo que establezca la ley. Los registros biométricos se mantienen en la base de datos de la Cancillería por un período de 30 años.</p>
+
+        <h3 id="p7">7. Contacto y Presentación de Quejas</h3>
+        <p>Para ejercer sus derechos o presentar quejas relacionadas con el tratamiento de sus datos personales, puede comunicarse con la Oficina de Protección de Datos del Ministerio de Relaciones Exteriores:</p>
+        <ul>
+          <li>Correo: protecciondatos@cancilleria.gov.co</li>
+          <li>Dirección: Palacio de San Carlos, Calle 10 No. 5-51, Bogotá D.C.</li>
+          <li>Línea de atención: 601 381 4000</li>
+        </ul>
+        <p>Igualmente, puede presentar su queja ante la Superintendencia de Industria y Comercio (SIC) como autoridad de protección de datos en Colombia.</p>
+        <div class="date-stamp">Actualizado: Enero 2026 · Versión 3.2</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="tricolor"></div>
+
+<!-- 07 CONTACTO -->
+<section id="contacto">
+  <div class="section-wrapper">
+    <div class="section-label">
+      <span class="section-num">07 — Contacto y Atención</span>
+      <div class="section-line"></div>
+    </div>
+    <h2 class="section-title">Canales de<br/>Atención</h2>
+    <p style="color:rgba(255,255,255,.5);margin-bottom:3rem;font-size:1rem;">Para consultas, trámites y solicitudes relacionadas con el pasaporte colombiano.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <h4>Línea Nacional</h4>
+        <p>Centro de contacto del Ministerio de Relaciones Exteriores.<br/>
+        <a>601 381 4000</a><br/>
+        Lunes a Viernes: 8:00 am – 5:00 pm</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">🌐</div>
+        <h4>Portal Web</h4>
+        <p>Agenda tu cita, realiza pagos y consulta el estado de tu trámite en línea.<br/>
+        <a>www.cancilleria.gov.co</a><br/>
+        Disponible 24 horas</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <h4>Puntos de Atención</h4>
+        <p>Oficinas disponibles en Bogotá, Medellín, Cali, Barranquilla, Bucaramanga, Cartagena y otras ciudades principales.</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <h4>Correo Electrónico</h4>
+        <p>Consultas generales y peticiones, quejas y reclamos (PQR).<br/>
+        <a>servicioalcidadano@cancilleria.gov.co</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">🌎</div>
+        <h4>Consulados en el Exterior</h4>
+        <p>Colombianos en el exterior pueden acceder a todos los servicios de pasaporte a través de los consulados en sus países de residencia.</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">⚠️</div>
+        <h4>Emergencias Consulares</h4>
+        <p>Para ciudadanos colombianos en situación de emergencia en el exterior.<br/>
+        Línea de emergencias: disponible en el sitio web de cada consulado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:.75rem;">
+        <div style="width:40px;height:40px;background:var(--amarillo);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🦅</div>
+        <div>
+          <div style="color:white;font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;">República de Colombia</div>
+          <div style="color:rgba(255,255,255,.4);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;">Cancillería</div>
+        </div>
+      </div>
+      <p>Ministerio de Relaciones Exteriores de Colombia. Información oficial sobre el trámite de pasaportes en el territorio nacional y en el exterior.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Trámites</h5>
+      <ul>
+        <li><a href="#requisitos">Requisitos</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#vigencia">Vigencia</a></li>
+        <li><a href="#preguntas">Preguntas Frecuentes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Información</h5>
+      <ul>
+        <li><a href="#que-es">Tipos de Pasaporte</a></li>
+        <li><a href="#proceso">Costos y Tarifas</a></li>
+        <li><a href="#contacto">Puntos de Atención</a></li>
+        <li><a href="#contacto">Consulados</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <ul>
+        <li><a href="#politica">Política de Privacidad</a></li>
+        <li><a href="#politica">Tratamiento de Datos</a></li>
+        <li><a href="#politica">Derechos del Titular</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-legal">
+      <strong>⚠️ Aviso Legal — Página Completamente Informativa y Sin Ánimo de Lucro.</strong> Este sitio web es de carácter estrictamente informativo y educativo. No tiene ningún fin comercial ni lucrativo. La información aquí presentada es de referencia general y puede no reflejar la normativa más reciente. Para trámites oficiales, consulte siempre el portal oficial de la Cancillería colombiana en <strong>www.cancilleria.gov.co</strong>. Esta página no está afiliada, patrocinada ni respaldada por el Gobierno de Colombia.
+    </div>
+    <div class="footer-right">
+      <a href="#politica">Privacidad</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#">© 2026</a>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="back-top" id="backTop">↑</a>
+
+<script>
+  // Tabs
+  function changeTab(id) {
+    document.querySelectorAll('.req-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.req-panels > div').forEach(p => { p.classList.remove('active'); p.style.display = 'none'; });
+    event.target.classList.add('active');
+    const panel = document.getElementById('panel-' + id);
+    panel.style.display = 'grid';
+    panel.classList.add('active');
+  }
+
+  // FAQ
+  function toggleFaq(el) {
+    el.classList.toggle('open');
+    el.querySelector('.faq-toggle').textContent = el.classList.contains('open') ? '−' : '+';
+  }
+
+  // Back to top
+  const bt = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    bt.classList.toggle('visible', window.scrollY > 500);
+  });
+
+  // Smooth reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.tipo-card, .paso, .contact-card, .faq-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
